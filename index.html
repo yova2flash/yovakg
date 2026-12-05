@@ -80,7 +80,7 @@ button,a{font:inherit}button{color:inherit}a{color:inherit;text-decoration:none}
 .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .guide-item{overflow:hidden;background:#0b0b0b;border:1px solid rgba(255,255,255,.08);border-radius:9px;cursor:pointer;transition:.25s}
 .guide-item:hover{border-color:var(--accent);transform:translateY(-3px)}
-.guide-image{display:block;width:100%;height:190px;object-fit:contain;object-position:center;background:#080808}
+.guide-image{display:block;width:100%;height:300px;object-fit:contain;object-position:center;background:#080808}
 .guide-caption{display:flex;align-items:center;gap:10px;padding:12px}
 .guide-number{color:var(--accent);font:11px var(--mono);border:1px solid rgba(247,134,32,.3);padding:6px;border-radius:5px}
 .guide-title{color:var(--accent-light);font-size:10px;font-weight:700}
@@ -89,7 +89,7 @@ button,a{font:inherit}button{color:inherit}a{color:inherit;text-decoration:none}
 .guide-lightbox{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.96);align-items:center;justify-content:center;padding:55px 45px}
 .guide-lightbox.show{display:flex}
 .guide-lightbox{flex-direction:column;gap:14px;overflow-y:auto}
-.guide-lightbox img{max-width:min(100%,400px);max-height:50vh;object-fit:contain;border:1px solid var(--border-acc);border-radius:10px;background:#080808}
+.guide-lightbox img{max-width:min(100%,560px);max-height:70vh;object-fit:contain;border:1px solid var(--border-acc);border-radius:10px;background:#080808}
 .lightbox-card{width:min(100%,520px);background:#0e0e0e;border:1px solid var(--border-acc);border-radius:14px;padding:26px}
 .lightbox-card h3{color:var(--accent-light);font-size:18px;margin-bottom:6px}
 .lightbox-card .lb-num{font:10px var(--mono);color:var(--accent);letter-spacing:1px;margin-bottom:16px}
@@ -139,7 +139,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;ma
   .wrap{width:calc(100% - 28px);padding-top:19px}
   .hero{padding:40px 0 32px}.mark{width:125px;height:125px;border-radius:23px}
   .card-body{padding:15px}.guide-section{padding:14px}.guide-grid{grid-template-columns:1fr}
-  .guide-image{height:150px}.guide-header h2{font-size:16px}
+  .guide-image{height:340px}.guide-header h2{font-size:16px}
   .guide-lightbox{padding:45px 20px}.guide-nav{width:30px;height:40px;font-size:22px}
   footer{flex-direction:column;text-align:center;line-height:1.8}
 }
@@ -198,9 +198,9 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;ma
       <div>
         <div class="guide-eyebrow">USER MANUAL</div>
         <h2>Step-by-Step Guide</h2>
-        <p>Follow all 8 steps to complete your device setup.</p>
+        <p>Follow all 19 steps to complete your device setup.</p>
       </div>
-      <span class="guide-count">8 STEPS</span>
+      <span class="guide-count">19 STEPS</span>
     </div>
     <div class="guide-progress"><div class="guide-progress-bar"></div></div>
     <div class="guide-grid" id="guideGrid"></div>
@@ -267,32 +267,28 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;ma
 document.getElementById('year').textContent = new Date().getFullYear();
 
 /* ---------- TUTORIAL ---------- */
-const guideSteps = [
-  { title:'Disable Play Protect', body:['Open Google Play Store → Play Protect.','Turn off "Scan apps with Play Protect".','Confirm the warning to continue.'] },
-  { title:'Allow Unknown Sources', body:['Open Settings → Security.','Enable "Install unknown apps" for your browser or file manager.','You can turn this off again after installation.'] },
-  { title:'Download YOVA APK', body:['Tap DOWNLOAD YOVA APK on this page.','Wait for the download to finish.','Do not open the file from a browser pop-up.'] },
-  { title:'Install the APK', body:['Open your Downloads folder.','Tap yovakg.apk and choose Install.','If prompted, allow installation from this source.'] },
-  { title:'Open YOVA & Tap Start', body:['Launch YOVA from your app drawer.','The app is ready — no activation code needed.','Tap the START button to continue.'] },
-  { title:'Grant Overlay Permission', body:['When asked, allow "Display over other apps".','Return to YOVA after granting.','This is required for the setup screen.'] },
-  { title:'Follow On-Screen Flow', body:['Complete the verification steps shown in the app.','Do not close the app or lock the screen.','Wait for the final confirmation.'] },
-  { title:'You Are Done', body:['The device is now set up with YOVA.','Re-enable Play Protect if you want.','Contact support if anything failed.'] }
-];
+const guideSteps = Array.from({ length: 19 }, (_, i) => ({
+  number: i + 1,
+  image: 'img/guide/' + (i + 1) + '.png',
+  title: 'Step ' + String(i + 1).padStart(2, '0'),
+  body: []
+}));
 
 const guideGrid = document.getElementById('guideGrid');
 guideGrid.innerHTML = guideSteps.map((s,i)=>`
   <div class="guide-item" onclick="openGuideImage(${i})">
-    <img class="guide-image" src="img/guide/${i+1}.svg" alt="${s.title}" loading="lazy">
+    <img class="guide-image" src="${s.image}" alt="${s.title}" loading="lazy">
     <div class="guide-caption"><span class="guide-number">${String(i+1).padStart(2,'0')}</span><span class="guide-title">${s.title}</span></div>
   </div>`).join('');
 
 let currentGuideIndex = 0;
 function updateGuidePreview(){
   const s = guideSteps[currentGuideIndex];
-  document.getElementById('guidePreview').src = 'img/guide/' + String(currentGuideIndex+1) + '.svg';
-  document.getElementById('lbNum').textContent = 'STEP ' + String(currentGuideIndex+1).padStart(2,'0') + ' / 08';
+  document.getElementById('guidePreview').src = s.image;
+  document.getElementById('lbNum').textContent = 'STEP ' + String(currentGuideIndex+1).padStart(2,'0') + ' / 19';
   document.getElementById('lbTitle').textContent = s.title;
-  document.getElementById('lbSteps').innerHTML = s.body.map(x=>'<li>'+x+'</li>').join('');
-  document.getElementById('guidePreviewCount').textContent = 'STEP ' + String(currentGuideIndex+1).padStart(2,'0') + ' / 08';
+  document.getElementById('lbSteps').innerHTML = s.body.length ? s.body.map(x=>'<li>'+x+'</li>').join('') : '<li>Follow the instructions shown in the image above.</li>';
+  document.getElementById('guidePreviewCount').textContent = 'STEP ' + String(currentGuideIndex+1).padStart(2,'0') + ' / 19';
 }
 function openGuideImage(i){ currentGuideIndex=i; updateGuidePreview(); document.getElementById('guideLightbox').classList.add('show'); }
 function closeGuideImage(){ document.getElementById('guideLightbox').classList.remove('show'); }
