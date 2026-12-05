@@ -1,249 +1,245 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>YOVA · Knox Guard Bypass</title>
+<meta name="description" content="YOVA Premium Samsung Device Service Platform. Knox Guard Bypass with step-by-step tutorial.">
+<title>YOVA · Device Service</title>
 <link rel="icon" href="img/logo.jpeg" type="image/jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --orange:#f78620;
-    --orange-dim:#c46410;
-    --deep:#d84315;
-    --ink:#000000;
-    --ink2:#070707;
-    --ink3:#0e0e0e;
-    --steel:#1f1f1f;
-    --steel2:#2e2e2e;
-    --text:#ffffff;
-    --muted:#9a9a9a;
-    --mono:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace;
-    --sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{
-    background:#000;color:#fff;font-family:var(--sans);
-    min-height:100vh;overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
+:root{
+  --bg:#000; --surface:#0e0e0e; --surface-2:#141414; --surface-3:#1a1a1a;
+  --border:rgba(255,255,255,.09); --border-acc:rgba(247,134,32,.35);
+  --accent:#f78620; --accent-light:#ffb066; --accent-dark:#b85d10;
+  --text:#f5f5f5; --muted:#9a9a9a; --green:#4ade80; --red:#ef6868; --yellow:#e9bd70;
+  --mono:'JetBrains Mono',monospace; --font:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,rgba(247,134,32,.10),transparent 48%),#000;color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+button,a{font:inherit}button{color:inherit}a{color:inherit;text-decoration:none}
+.wrap{width:min(100% - 40px,780px);margin:0 auto;padding:30px 0 35px}
 
-  /* ---------- background ---------- */
-  .aura{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-  .aura i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5}
-  .aura i:nth-child(1){width:600px;height:600px;background:rgba(247,134,32,.18);top:-200px;right:-100px}
-  .aura i:nth-child(2){width:500px;height:500px;background:rgba(247,134,32,.12);bottom:-150px;left:-100px}
-  .aura i:nth-child(3){width:400px;height:400px;background:rgba(216,67,21,.08);top:40%;left:30%}
-  .grid{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
-    background-image:linear-gradient(rgba(247,134,32,.04) 1px,transparent 1px),
-                    linear-gradient(90deg,rgba(247,134,32,.04) 1px,transparent 1px);
-    background-size:40px 40px;
-    mask-image:radial-gradient(ellipse at 50% 50%,black 30%,transparent 80%);
-  }
+/* HEADER */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-symbol{width:37px;height:37px;border:1px solid var(--border-acc);border-radius:10px;display:grid;place-items:center;color:var(--accent-light);font-weight:800;font-size:19px;background:linear-gradient(145deg,#261a0f,#111)}
+.brand-name{font-size:16px;font-weight:800;letter-spacing:2px}
+.brand-sub{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:4px}
+.top-right{display:flex;align-items:center;gap:14px}
+.online{display:flex;align-items:center;gap:7px;color:var(--green);font-size:10px;font-weight:700;letter-spacing:1px}
+.online-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px rgba(74,222,128,.65)}
 
-  /* ---------- layout ---------- */
-  .wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:24px 20px 60px}
+/* HERO */
+.hero{padding:55px 0 43px;text-align:center}
+.mark{width:155px;height:155px;margin:0 auto 25px;display:grid;place-items:center;border-radius:28px;border:1px solid var(--border-acc);background:radial-gradient(circle at 50% 35%,rgba(247,134,32,.13),transparent 70%),#0e0e0e;box-shadow:0 15px 60px rgba(0,0,0,.4);overflow:hidden}
+.mark img{width:92%;height:92%;object-fit:contain}
+.hero-eyebrow{color:var(--accent);font-size:10px;font-weight:700;letter-spacing:4px;margin-bottom:13px}
+.hero h1{font-size:clamp(27px,5vw,39px);letter-spacing:3px;font-weight:800}
+.hero h1 span{color:var(--accent-light)}
+.hero-description{margin-top:12px;color:var(--muted);font-size:12px;line-height:1.8}
+.hero-line{width:45px;height:1px;margin:25px auto 0;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
 
-  /* ---------- top bar ---------- */
-  .bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
-  .switch{display:flex;gap:2px;background:rgba(31,31,31,.6);border:1px solid #1f1f1f;border-radius:8px;padding:2px}
-  .switch a{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#8d8d8d;text-decoration:none;padding:6px 12px;border-radius:6px;
-    transition:all .15s}
-  .switch a.on{background:var(--orange);color:#000}
-  .switch a:hover:not(.on){color:#fff}
-  .chip{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;
-    letter-spacing:.06em;color:var(--muted);padding:6px 12px;border-radius:8px;
-    background:rgba(14,14,14,.6);border:1px solid #1f1f1f}
-  .pulse{width:8px;height:8px;border-radius:50%;background:var(--orange);
-    animation:pulse 2s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
-  .chip b{color:var(--orange);font-weight:700}
+/* SECTION LABEL */
+.section-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.section-label h2{font-size:10px;letter-spacing:2px;color:var(--accent-light);font-weight:800}
+.section-label span{color:var(--muted);font:9px var(--mono)}
 
-  /* ---------- hero ---------- */
-  .hero{text-align:center;margin-bottom:40px}
-  .mark{display:flex;justify-content:center;margin-bottom:16px}
-  .mark img{width:146px;height:97px;object-fit:contain}
-  .brand{font-family:var(--mono);font-size:32px;font-weight:700;letter-spacing:.12em;
-    color:#fff;margin-bottom:8px;text-indent:.12em}
-  .claim{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted);
-    margin-bottom:24px}
-  .cta{display:flex;align-items:center;justify-content:center;gap:10px;
-    background:rgba(14,14,14,.92);border:1.2px solid rgba(247,134,32,.5);
-    border-radius:12px;padding:16px 24px;color:var(--orange);
-    font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.1em;
-    text-transform:uppercase;text-decoration:none;cursor:pointer;
-    transition:all .15s}
-  .cta:hover{background:rgba(247,134,32,.08);border-color:rgba(247,134,32,.8)}
-  .cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
-  .cta.primary{background:var(--orange);color:#000;border-color:var(--orange)}
-  .cta.primary:hover{background:var(--orange-dim)}
-  .cta.grupo{background:rgba(14,14,14,.6);border:1px solid #1f1f1f;color:#fff}
-  .cta.grupo:hover{border-color:rgba(247,134,32,.4);color:var(--orange)}
-  .cta.tg{background:rgba(31,31,31,.6);border:1px solid #1f1f1f;color:#fff}
-  .cta.tg:hover{border-color:rgba(247,134,32,.4);color:var(--orange)}
-  .cta.busy{opacity:.55;pointer-events:none}
+/* MAIN CARD */
+.main-card{border:1px solid var(--border);border-radius:14px;background:linear-gradient(145deg,#141414,#0e0e0e);overflow:hidden;box-shadow:0 20px 65px rgba(0,0,0,.25)}
+.card-header{padding:19px 21px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.card-header-left{display:flex;align-items:center;gap:11px}
+.card-icon{width:35px;height:35px;border-radius:9px;display:grid;place-items:center;color:var(--accent-light);border:1px solid var(--border-acc);background:rgba(247,134,32,.08);font-size:16px}
+.card-title{font-size:13px;font-weight:700}.card-subtitle{font-size:10px;color:var(--muted);margin-top:4px}
+.step-number{color:var(--accent);font:11px var(--mono);letter-spacing:1px}
+.card-body{padding:22px}
+.instruction{padding:16px;border-radius:9px;background:rgba(255,255,255,.025);border:1px solid var(--border)}
+.instruction-title{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700}
+.instruction-title span{color:var(--accent);font-size:16px}
+.instruction p{margin-top:9px;color:var(--muted);font-size:11px;line-height:1.8}
+.cta{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;margin-top:12px;border:1px solid var(--border-acc);border-radius:8px;background:linear-gradient(110deg,#2b1d10,#191208);color:var(--accent-light);font-size:11px;font-weight:800;letter-spacing:1px;cursor:pointer;transition:.25s ease;text-align:left}
+.cta:hover{border-color:var(--accent);background:linear-gradient(110deg,#3a2714,#221708);transform:translateY(-2px);box-shadow:0 8px 25px rgba(247,134,32,.08)}
+.cta:active{transform:scale(.99)}
+.cta .arrow{font-size:17px;color:var(--accent)}
+.cta.primary{background:linear-gradient(110deg,var(--accent),var(--accent-dark));border-color:var(--accent);color:#000;justify-content:center;gap:10px}
+.cta.primary:hover{background:linear-gradient(110deg,var(--accent-light),var(--accent));color:#000}
 
-  /* ---------- rail / steps ---------- */
-  .rail{position:relative;padding-left:28px}
-  .rail:before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;
-    background:linear-gradient(to bottom,transparent,#1f1f1f 10%,#1f1f1f 90%,transparent)}
-  .fill{position:absolute;left:10px;top:0;width:2px;height:0%;
-    background:var(--orange);transition:height .3s ease}
-  .step{margin-bottom:24px;position:relative}
-  .step:before{content:"";position:absolute;left:-22px;top:16px;width:10px;height:10px;
-    border-radius:50%;background:#0e0e0e;border:2px solid #1f1f1f}
-  .step.active:before{border-color:var(--orange);background:var(--orange)}
-  .step.done:before{border-color:var(--orange);background:var(--orange)}
-  .card{background:rgba(14,14,14,.85);border:1px solid #1f1f1f;border-radius:14px;
-    padding:20px 20px 22px}
-  .card h2{font-size:16px;font-weight:700;margin-bottom:8px;color:#fff;letter-spacing:-.01em}
-  .card p{font-size:13px;line-height:1.6;color:var(--muted);margin-bottom:16px}
+/* GUIDE */
+.guide-section{margin-top:30px;padding:22px;background:linear-gradient(145deg,#141414,#0e0e0e);border:1px solid rgba(247,134,32,.25);border-radius:14px}
+.guide-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.guide-eyebrow{color:var(--accent);font-size:9px;font-weight:800;letter-spacing:2px}
+.guide-header h2{font-size:19px;margin-top:7px;color:var(--accent-light)}
+.guide-header p{color:var(--muted);font-size:10px;margin-top:7px;line-height:1.6}
+.guide-count{color:var(--accent);font:10px var(--mono);border:1px solid rgba(247,134,32,.3);padding:8px 10px;border-radius:6px;white-space:nowrap}
+.guide-progress{height:3px;background:#29251e;border-radius:5px;margin-bottom:20px;overflow:hidden}
+.guide-progress-bar{width:100%;height:100%;background:linear-gradient(90deg,var(--accent-dark),var(--accent-light))}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.guide-item{overflow:hidden;background:#0b0b0b;border:1px solid rgba(255,255,255,.08);border-radius:9px;cursor:pointer;transition:.25s}
+.guide-item:hover{border-color:var(--accent);transform:translateY(-3px)}
+.guide-image{display:grid;place-items:center;width:100%;height:150px;background:radial-gradient(circle at 50% 40%,rgba(247,134,32,.14),transparent 65%),#080808;position:relative}
+.guide-image b{font:700 44px var(--mono);color:rgba(247,134,32,.55);letter-spacing:2px}
+.guide-image small{position:absolute;bottom:10px;color:var(--muted);font:9px var(--mono);letter-spacing:1px}
+.guide-caption{display:flex;align-items:center;gap:10px;padding:12px}
+.guide-number{color:var(--accent);font:11px var(--mono);border:1px solid rgba(247,134,32,.3);padding:6px;border-radius:5px}
+.guide-title{color:var(--accent-light);font-size:10px;font-weight:700}
 
-  /* ---------- note ---------- */
-  .note{display:flex;gap:12px;margin:28px 0 32px;padding:16px;
-    background:rgba(14,14,14,.6);border:1px solid #1f1f1f;border-radius:12px}
-  .note i{width:18px;height:18px;flex-shrink:0;margin-top:2px;
-    background:var(--orange);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z'/%3E%3C/svg%3E") center/contain no-repeat}
-  .note span{font-size:13px;line-height:1.6;color:var(--muted)}
-  .note b{color:var(--orange)}
+/* LIGHTBOX */
+.guide-lightbox{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.96);align-items:center;justify-content:center;padding:55px 45px}
+.guide-lightbox.show{display:flex}
+.lightbox-card{width:min(100%,520px);background:#0e0e0e;border:1px solid var(--border-acc);border-radius:14px;padding:26px}
+.lightbox-card h3{color:var(--accent-light);font-size:18px;margin-bottom:6px}
+.lightbox-card .lb-num{font:10px var(--mono);color:var(--accent);letter-spacing:1px;margin-bottom:16px}
+.lightbox-card ul{list-style:none}
+.lightbox-card li{position:relative;padding:9px 0 9px 22px;color:#d5d5d5;font-size:12px;line-height:1.7;border-bottom:1px solid var(--border)}
+.lightbox-card li:before{content:'▸';position:absolute;left:0;color:var(--accent)}
+.guide-close,.guide-nav{position:absolute;background:#191919;color:var(--accent-light);border:1px solid rgba(247,134,32,.4);border-radius:8px;cursor:pointer}
+.guide-close{top:20px;right:20px;font-size:28px;width:42px;height:42px}
+.guide-nav{top:50%;transform:translateY(-50%);font-size:30px;width:38px;height:48px}
+.guide-nav.prev{left:8px}.guide-nav.next{right:8px}
+.guide-preview-count{position:absolute;bottom:18px;color:var(--accent);font-size:11px;font-family:var(--mono)}
 
-  /* ---------- sections ---------- */
-  .contact{margin-top:40px}
-  .contact h2{font-size:18px;font-weight:700;margin-bottom:6px}
-  .contact p{font-size:13px;color:var(--muted);margin-bottom:16px}
+/* NOTE / CONTACT / FOOTER */
+.note{display:flex;align-items:flex-start;gap:11px;margin-top:20px;padding:15px;border:1px solid var(--border);border-radius:9px;background:rgba(255,255,255,.018)}
+.note-icon{width:19px;height:19px;flex-shrink:0;display:grid;place-items:center;border:1px solid var(--border-acc);border-radius:50%;color:var(--accent);font-size:10px;font-weight:800}
+.note-text{color:var(--muted);font-size:10px;line-height:1.9}
+.contact{margin-top:36px;text-align:center}
+.contact p{color:var(--muted);font-size:11px;margin-bottom:13px}
+.contact-link{width:min(100%,310px);margin:0 auto;justify-content:center;gap:12px;background:#111;border-color:var(--border);color:#eee}
+.contact-link:hover{border-color:var(--accent-dark)}
+.social-icon{color:var(--accent);font-size:16px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:45px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:9px}
+.sig{letter-spacing:1.5px}.sig b{color:var(--accent)}
 
-  /* ---------- contact ---------- */
-  .contact{text-align:center}
-  .contact p{font-size:13px;color:var(--muted);margin-bottom:16px}
-  .contact .cta{margin:0 auto 12px;max-width:320px}
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:100;display:none}.modal.abierto{display:block}
+.modal-fondo{position:absolute;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}
+.modal-caja{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90%;max-width:400px;background:#0e0e0e;border:1px solid var(--border-acc);border-radius:16px;padding:24px}
+.modal-x{position:absolute;top:12px;right:12px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer;padding:4px 8px}
+.modal-caja h2{font-size:18px;font-weight:700;margin-bottom:8px}
+.modal-caja p{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6}
+.qbox{display:flex;gap:8px}
+.qbox input{flex:1;padding:12px 14px;border-radius:10px;background:#080808;border:1.2px solid var(--border);color:#fff;font-family:var(--mono);font-size:13px}
+.qbox input:focus{outline:none;border-color:var(--accent)}
+.qres{margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.qres .qhint{font-style:italic}
+.qlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.qtag{display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;border:1px solid rgba(247,134,32,.45);background:rgba(247,134,32,.08);font-family:var(--mono);font-size:11px;color:var(--accent)}
+.qtag b{font-weight:700}
+.cta.busy{opacity:.55;pointer-events:none}
 
-  /* ---------- footer ---------- */
-  footer{margin-top:48px;text-align:center;font-family:var(--mono);font-size:9px;
-    letter-spacing:.12em;color:rgba(154,154,154,.5);text-transform:uppercase}
-  footer .sig{display:block;margin-top:4px;color:var(--orange);opacity:.6}
+/* TOAST */
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);padding:12px 20px;background:#201c15;border:1px solid var(--border-acc);border-radius:8px;color:var(--accent-light);font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:100}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
-  /* ---------- modal ---------- */
-  .modal{position:fixed;inset:0;z-index:100;display:none}
-  .modal.abierto{display:block}
-  .modal-fondo{position:absolute;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
-  .modal-caja{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-    width:90%;max-width:400px;background:#0e0e0e;border:1px solid #1f1f1f;
-    border-radius:16px;padding:24px}
-  .modal-x{position:absolute;top:12px;right:12px;background:none;border:none;
-    color:var(--muted);font-size:24px;cursor:pointer;padding:4px 8px}
-  .modal-caja h2{font-size:18px;font-weight:700;margin-bottom:8px}
-  .modal-caja p{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6}
-  .qbox{display:flex;gap:8px}
-  .qbox input{flex:1;padding:12px 14px;border-radius:10px;background:rgba(7,7,7,.96);
-    border:1.2px solid #1f1f1f;color:#fff;font-family:var(--mono);font-size:13px}
-  .qbox input:focus{outline:none;border-color:var(--orange)}
-  .qres{margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--muted)}
-  .qres .qhint{font-style:italic}
-  .qlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .qtag{display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;
-    border:1px solid rgba(247,134,32,.45);background:rgba(247,134,32,.08);
-    font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--orange)}
-  .qtag b{font-weight:700}
-
-  /* ---------- toast ---------- */
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
-    background:rgba(14,14,14,.95);border:1px solid #1f1f1f;border-radius:10px;
-    padding:12px 20px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;
-    color:var(--orange);opacity:0;transition:opacity .3s;pointer-events:none;z-index:200}
-  .toast.show{opacity:1}
-
-  @media (max-width:400px){
-    .wrap{padding:20px 16px 40px}
-    .brand{font-size:28px}
-    .mark img{width:120px;height:80px}
-  }
+@media(max-width:600px){
+  .wrap{width:calc(100% - 28px);padding-top:19px}
+  .hero{padding:40px 0 32px}.mark{width:125px;height:125px;border-radius:23px}
+  .card-body{padding:15px}.guide-section{padding:14px}.guide-grid{grid-template-columns:1fr}
+  .guide-image{height:130px}.guide-header h2{font-size:16px}
+  .guide-lightbox{padding:45px 20px}.guide-nav{width:30px;height:40px;font-size:22px}
+  footer{flex-direction:column;text-align:center;line-height:1.8}
+}
 </style>
 </head>
 <body>
-<div class="aura"><i></i><i></i><i></i></div>
-<div class="grid"></div>
-
 <main class="wrap">
 
-  <div class="bar">
-    <div class="switch">
-      <a href="?lang=en" class="on" id="lang-en">EN</a>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-symbol">Y</div>
+      <div><div class="brand-name">YOVA</div><span class="brand-sub">DEVICE SERVICE PLATFORM</span></div>
     </div>
-    <div class="chip">
-      <span class="pulse"></span><b id="status-text">ready</b>
-      · YOVA · Android 14–17
+    <div class="top-right">
+      <div class="online"><span class="online-dot"></span><b>ONLINE</b></div>
     </div>
-  </div>
+  </header>
 
   <section class="hero">
-    <div class="mark"><img src="img/logo.jpeg" alt="YOVA" width="146" height="97" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'width:146px;height:97px;border-radius:50%;background:linear-gradient(135deg,#f78620,#c46410);display:flex;align-items:center;justify-content:center;font-family:JetBrains Mono,monospace;font-weight:700;font-size:28px;color:#000\'>YOVA</div>'"></div>
-    <h1 class="brand">YOVA</h1>
-    <p class="claim">Knox Guard Bypass · until Oct 2026</p>
-    <button class="cta grupo compat" id="qopen" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M11 3a8 8 0 1 0 4.9 14.3l3.4 3.4 1.4-1.4-3.4-3.4A8 8 0 0 0 11 3Zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/>
-      </svg>
-      <span class="lbl">Check Compatibility</span>
-    </button>
+    <div class="mark"><img src="img/logo.jpeg" alt="YOVA"></div>
+    <div class="hero-eyebrow">PREMIUM DEVICE SOLUTIONS</div>
+    <h1>YO<span>VA</span></h1>
+    <p class="hero-description">Professional Samsung Device Service &amp; Knox Guard Bypass Platform</p>
+    <div class="hero-line"></div>
   </section>
 
-  <div class="rail">
-    <span class="fill" id="fill"></span>
+  <div class="section-label"><h2>DEVICE SETUP</h2><span>STEP 01 / 01</span></div>
 
-    <section class="step" id="s1" data-step="1">
-      <div class="card">
-        <h2>Disable Play Protect</h2>
-        <p>Open settings and disable the protection before continuing.</p>
-        <a class="cta" id="play" href="intent://com.google.android.gsf.login.LoginActivity/#Intent;scheme=android-app;end">
-          <span class="lbl">Disable Play Protect</span>
-        </a>
+  <section class="main-card">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-icon">◈</div>
+        <div><div class="card-title">Device Setup</div><div class="card-subtitle">Prepare your Samsung device</div></div>
       </div>
-    </section>
+      <span class="step-number">01</span>
+    </div>
+    <div class="card-body">
+      <div class="instruction">
+        <div class="instruction-title"><span>◉</span> Disable Play Protect</div>
+        <p>Open the Google Play Protect settings and turn off protection before continuing.</p>
+      </div>
+      <a class="cta" id="play" href="intent://com.google.android.gsf.login.LoginActivity/#Intent;scheme=android-app;end">
+        <span class="lbl">OPEN PLAY PROTECT SETTINGS</span><span class="arrow">↗</span>
+      </a>
+      <a class="cta" id="qopen" href="#">
+        <span class="lbl">CHECK COMPATIBILITY</span><span class="arrow">↗</span>
+      </a>
+      <a class="cta primary" id="go" href="yovakg.apk" download>
+        <span class="lbl">↓ &nbsp; DOWNLOAD YOVA APK</span><span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
 
-    <section class="step" id="s2" data-step="2">
-      <div class="card">
-        <h2>Download & Install YOVA</h2>
-        <p>Download YOVA and start installation.</p>
-        <a class="cta primary" id="go" href="yovakg.apk" download>
-          <span class="lbl">Download YOVA</span>
-        </a>
+  <section class="guide-section">
+    <div class="guide-header">
+      <div>
+        <div class="guide-eyebrow">USER MANUAL</div>
+        <h2>Step-by-Step Guide</h2>
+        <p>Follow all 8 steps to complete your device setup.</p>
       </div>
-    </section>
+      <span class="guide-count">8 STEPS</span>
+    </div>
+    <div class="guide-progress"><div class="guide-progress-bar"></div></div>
+    <div class="guide-grid" id="guideGrid"></div>
+  </section>
+
+  <div class="guide-lightbox" id="guideLightbox">
+    <button class="guide-close" onclick="closeGuideImage()">×</button>
+    <button class="guide-nav prev" onclick="changeGuideImage(-1)">‹</button>
+    <div class="lightbox-card">
+      <div class="lb-num" id="lbNum"></div>
+      <h3 id="lbTitle"></h3>
+      <ul id="lbSteps"></ul>
+    </div>
+    <button class="guide-nav next" onclick="changeGuideImage(1)">›</button>
+    <div class="guide-preview-count" id="guidePreviewCount"></div>
   </div>
 
   <div class="note">
-    <i></i>
-    <span>When finished, open the file and allow installation from this source.</span>
+    <span class="note-icon">i</span>
+    <span class="note-text">Only install software obtained from official YOVA channels. Need help? Contact support on Telegram.</span>
   </div>
 
   <section class="contact">
-    <p>Need help with the installation?</p>
-    <a class="cta grupo tg" href="https://t.me/Yova21f" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.29c-.26.26-.48.48-.99.48l.35-5.02 9.14-8.26c.4-.35-.09-.55-.62-.2L6.18 13.1.94 11.46c-1.14-.36-1.16-1.14.24-1.68L20.5 2.28c.95-.35 1.78.22 1.44 2.02Z"/>
-      </svg>
-      <span class="lbl">Support</span>
+    <p>Need help with installation or compatibility?</p>
+    <a class="cta contact-link" href="https://t.me/Yova21f" target="_blank" rel="noopener">
+      <span class="social-icon">➤</span><span class="lbl">CONTACT YOVA SUPPORT</span><span class="arrow">↗</span>
     </a>
-    <a class="cta grupo tg" href="https://t.me/yova2flash" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.29c-.26.26-.48.48-.99.48l.35-5.02 9.14-8.26c.4-.35-.09-.55-.62-.2L6.18 13.1.94 11.46c-1.14-.36-1.16-1.14.24-1.68L20.5 2.28c.95-.35 1.78.22 1.44 2.02Z"/>
-      </svg>
-      <span class="lbl">Join Telegram</span>
+    <a class="cta contact-link" href="https://t.me/yova2flash" target="_blank" rel="noopener">
+      <span class="social-icon">➤</span><span class="lbl">JOIN YOVA TELEGRAM</span><span class="arrow">↗</span>
     </a>
   </section>
 
   <footer>
-    <span class="rights">Copyright TEAM APOCRYPHO</span>
-    <span class="sig">YOVA · KNOX//BREAK</span>
+    <span class="rights">© <span id="year"></span> YOVA. All rights reserved.</span>
+    <span class="sig">YOVA <b>·</b> KNOX//BREAK</span>
   </footer>
 </main>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="modal" id="qmodal" aria-hidden="true">
   <div class="modal-fondo" data-cerrar></div>
@@ -252,12 +248,8 @@
     <h2 id="qtitle">Devices Already Tested</h2>
     <p class="modal-texto">Tell us your device model and we'll tell you which Android versions are tested.</p>
     <div class="qbox">
-      <input id="qmodelo" type="text" spellcheck="false" autocapitalize="characters"
-             autocomplete="off"
-             placeholder="Ej: A165, SM-A075">
-      <button class="cta primary" id="qgo" type="button">
-        <span class="lbl">Check</span>
-      </button>
+      <input id="qmodelo" type="text" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="Ej: A165, SM-A075">
+      <button class="cta primary" id="qgo" type="button"><span class="lbl">Check</span></button>
     </div>
     <div class="qres" id="qres"
          data-empty="We don't have records for that model yet."
@@ -270,164 +262,93 @@
 </div>
 
 <script>
-// Language switcher
-const urlParams = new URLSearchParams(window.location.search);
-const lang = urlParams.get('lang') || 'en';
-document.getElementById('lang-en').classList.toggle('on', lang === 'en');
+/* ---------- YEAR ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
 
-// Step tracking
-const fill = document.getElementById('fill');
-const steps = document.querySelectorAll('.step');
-function updateFill() {
-  const rail = document.querySelector('.rail');
-  const scrolled = window.scrollY;
-  const railTop = rail.getBoundingClientRect().top + window.scrollY;
-  const railHeight = rail.offsetHeight;
-  const progress = Math.min(100, Math.max(0, ((scrolled + window.innerHeight/2 - railTop) / railHeight) * 100));
-  fill.style.height = progress + '%';
-  steps.forEach(s => {
-    const rect = s.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.6) {
-      s.classList.add('done');
-      s.classList.remove('active');
-    } else if (rect.top < window.innerHeight * 0.8) {
-      s.classList.add('active');
-      s.classList.remove('done');
-    } else {
-      s.classList.remove('active', 'done');
-    }
-  });
-}
-window.addEventListener('scroll', updateFill);
-updateFill();
+/* ---------- TUTORIAL ---------- */
+const guideSteps = [
+  { title:'Disable Play Protect', body:['Open Google Play Store → Play Protect.','Turn off "Scan apps with Play Protect".','Confirm the warning to continue.'] },
+  { title:'Allow Unknown Sources', body:['Open Settings → Security.','Enable "Install unknown apps" for your browser or file manager.','You can turn this off again after installation.'] },
+  { title:'Download YOVA APK', body:['Tap DOWNLOAD YOVA APK on this page.','Wait for the download to finish.','Do not open the file from a browser pop-up.'] },
+  { title:'Install the APK', body:['Open your Downloads folder.','Tap yovakg.apk and choose Install.','If prompted, allow installation from this source.'] },
+  { title:'Open YOVA & Tap Start', body:['Launch YOVA from your app drawer.','The app is ready — no activation code needed.','Tap the START button to continue.'] },
+  { title:'Grant Overlay Permission', body:['When asked, allow "Display over other apps".','Return to YOVA after granting.','This is required for the setup screen.'] },
+  { title:'Follow On-Screen Flow', body:['Complete the verification steps shown in the app.','Do not close the app or lock the screen.','Wait for the final confirmation.'] },
+  { title:'You Are Done', body:['The device is now set up with YOVA.','Re-enable Play Protect if you want.','Contact support if anything failed.'] }
+];
 
-// Compatibility modal
-const qopen = document.getElementById('qopen');
-const qmodal = document.getElementById('qmodal');
-const qmodelo = document.getElementById('qmodelo');
-const qgo = document.getElementById('qgo');
-const qres = document.getElementById('qres');
-let turno = 0;
+const guideGrid = document.getElementById('guideGrid');
+guideGrid.innerHTML = guideSteps.map((s,i)=>`
+  <div class="guide-item" onclick="openGuideImage(${i})">
+    <div class="guide-image"><b>${String(i+1).padStart(2,'0')}</b><small>YOVA SETUP</small></div>
+    <div class="guide-caption"><span class="guide-number">${String(i+1).padStart(2,'0')}</span><span class="guide-title">${s.title}</span></div>
+  </div>`).join('');
 
-function abrir() {
-  qmodal.classList.add('abierto');
-  qmodal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-  setTimeout(() => qmodelo && qmodelo.focus(), 120);
+let currentGuideIndex = 0;
+function updateGuidePreview(){
+  const s = guideSteps[currentGuideIndex];
+  document.getElementById('lbNum').textContent = 'STEP ' + String(currentGuideIndex+1).padStart(2,'0') + ' / 08';
+  document.getElementById('lbTitle').textContent = s.title;
+  document.getElementById('lbSteps').innerHTML = s.body.map(x=>'<li>'+x+'</li>').join('');
+  document.getElementById('guidePreviewCount').textContent = 'STEP ' + String(currentGuideIndex+1).padStart(2,'0') + ' / 08';
 }
-function cerrar() {
-  qmodal.classList.remove('abierto');
-  qmodal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-}
-function texto(valor) {
-  if (valor === null || valor === undefined) return '';
-  if (typeof valor === 'string') return valor;
-  if (typeof valor === 'object' && valor.version !== undefined) return String(valor.version);
-  return '';
-}
-function pintar(datos) {
-  if (!qres) return;
-  qres.innerHTML = '';
-  if (!datos || !datos.ok) {
-    const p = document.createElement('p');
-    p.className = 'qhint';
-    p.textContent = qres.dataset.error || '';
-    qres.appendChild(p);
-    return;
-  }
-  const versiones = (datos.versiones || []).map(texto).filter((v) => v && v !== 'sin dato');
-  if (!versiones.length) {
-    const p = document.createElement('p');
-    p.className = 'qhint';
-    p.textContent = qres.dataset.empty || '';
-    qres.appendChild(p);
-    return;
-  }
-  const lista = document.createElement('div');
-  lista.className = 'qlist';
-  versiones.forEach((v) => {
-    const limpio = String(v).replace(/[^0-9.]/g, '');
-    if (!limpio) return;
-    const etiqueta = document.createElement('span');
-    etiqueta.className = 'qtag';
-    const fuerte = document.createElement('b');
-    fuerte.textContent = 'Android ' + limpio;
-    etiqueta.appendChild(fuerte);
-    lista.appendChild(etiqueta);
-  });
+function openGuideImage(i){ currentGuideIndex=i; updateGuidePreview(); document.getElementById('guideLightbox').classList.add('show'); }
+function closeGuideImage(){ document.getElementById('guideLightbox').classList.remove('show'); }
+function changeGuideImage(d){ currentGuideIndex=(currentGuideIndex+d+guideSteps.length)%guideSteps.length; updateGuidePreview(); }
+document.addEventListener('keydown',e=>{
+  const lb=document.getElementById('guideLightbox');
+  if(!lb.classList.contains('show'))return;
+  if(e.key==='Escape')closeGuideImage();
+  if(e.key==='ArrowRight')changeGuideImage(1);
+  if(e.key==='ArrowLeft')changeGuideImage(-1);
+});
+
+/* ---------- COMPATIBILITY CHECK (REAL) ---------- */
+const qopen=document.getElementById('qopen');
+const qmodal=document.getElementById('qmodal');
+const qmodelo=document.getElementById('qmodelo');
+const qgo=document.getElementById('qgo');
+const qres=document.getElementById('qres');
+let turno=0;
+
+function abrir(){qmodal.classList.add('abierto');qmodal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>qmodelo&&qmodelo.focus(),120);}
+function cerrar(){qmodal.classList.remove('abierto');qmodal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function texto(v){if(v===null||v===undefined)return '';if(typeof v==='string')return v;if(typeof v==='object'&&v.version!==undefined)return String(v.version);return '';}
+function pintar(datos){
+  if(!qres)return;
+  qres.innerHTML='';
+  if(!datos||!datos.ok){const p=document.createElement('p');p.className='qhint';p.textContent=qres.dataset.error||'';qres.appendChild(p);return;}
+  const versiones=(datos.versiones||[]).map(texto).filter(v=>v&&v!=='sin dato');
+  if(!versiones.length){const p=document.createElement('p');p.className='qhint';p.textContent=qres.dataset.empty||'';qres.appendChild(p);return;}
+  const lista=document.createElement('div');lista.className='qlist';
+  versiones.forEach(v=>{const limpio=String(v).replace(/[^0-9.]/g,'');if(!limpio)return;const tag=document.createElement('span');tag.className='qtag';const b=document.createElement('b');b.textContent='Android '+limpio;tag.appendChild(b);lista.appendChild(tag);});
   qres.appendChild(lista);
-  const modelos = (datos.modelos || []).map(texto).filter(Boolean);
-  if (modelos.length) {
-    const pie = document.createElement('p');
-    pie.className = 'qhint';
-    pie.textContent = modelos.join(' · ');
-    qres.appendChild(pie);
-  }
+  const modelos=(datos.modelos||[]).map(texto).filter(Boolean);
+  if(modelos.length){const p=document.createElement('p');p.className='qhint';p.textContent=modelos.join(' · ');qres.appendChild(p);}
 }
-async function consultar() {
-  if (!qmodelo) return;
-  const modelo = qmodelo.value.replace(/[^A-Za-z0-9\- ]/g, '').trim();
-  if (modelo.length < 2) {
-    qres.innerHTML = '<p class="qhint">' + (qres.dataset.hint || '') + '</p>';
-    return;
-  }
-  const mio = ++turno;
-  if (qgo) qgo.classList.add('busy');
-  try {
-    const r = await fetch('/buscar.php?modelo=' + encodeURIComponent(modelo));
-    const datos = await r.json();
-    if (mio === turno) pintar(datos);
-  } catch (e) {
-    if (mio === turno) {
-      qres.innerHTML = '<p class="qhint">' + (qres.dataset.error || '') + '</p>';
-    }
-  } finally {
-    if (mio === turno && qgo) qgo.classList.remove('busy');
-  }
+async function consultar(){
+  if(!qmodelo)return;
+  const modelo=qmodelo.value.replace(/[^A-Za-z0-9\- ]/g,'').trim();
+  if(modelo.length<2){qres.innerHTML='<p class="qhint">'+(qres.dataset.hint||'')+'</p>';return;}
+  const mio=++turno;
+  if(qgo)qgo.classList.add('busy');
+  try{
+    const r=await fetch('/buscar.php?modelo='+encodeURIComponent(modelo));
+    const datos=await r.json();
+    if(mio===turno)pintar(datos);
+  }catch(e){
+    if(mio===turno)qres.innerHTML='<p class="qhint">'+(qres.dataset.error||'')+'</p>';
+  }finally{if(mio===turno&&qgo)qgo.classList.remove('busy');}
 }
-qopen.addEventListener('click', abrir);
-qmodal.addEventListener('click', (evento) => {
-  if (evento.target.closest('[data-cerrar]')) cerrar();
-});
-document.addEventListener('keydown', (evento) => {
-  if (evento.key === 'Escape' && qmodal.classList.contains('abierto')) cerrar();
-});
+qopen.addEventListener('click',e=>{e.preventDefault();abrir();});
+qmodal.addEventListener('click',e=>{if(e.target.closest('[data-cerrar]'))cerrar();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qmodal.classList.contains('abierto'))cerrar();});
 let espera;
-if (qmodelo) {
-  qmodelo.addEventListener('input', () => {
-    clearTimeout(espera);
-    espera = setTimeout(consultar, 420);
-  });
-  qmodelo.addEventListener('keydown', (evento) => {
-    if (evento.key === 'Enter') {
-      evento.preventDefault();
-      consultar();
-    }
-  });
+if(qmodelo){
+  qmodelo.addEventListener('input',()=>{clearTimeout(espera);espera=setTimeout(consultar,420);});
+  qmodelo.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();consultar();}});
 }
-if (qgo) qgo.addEventListener('click', consultar);
-
-// Download handling (yovakg.apk)
-const go = document.getElementById('go');
-go.addEventListener('click', (e) => {
-  // Trigger direct download of the APK
-  e.preventDefault();
-  const a = document.createElement('a');
-  a.href = '../yovakg.apk';
-  a.download = 'yovakg.apk';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-});
-
-// Toast
-function showToast(msg) {
-  const toast = document.getElementById('toast');
-  toast.textContent = msg;
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 3000);
-}
+if(qgo)qgo.addEventListener('click',consultar);
 </script>
 </body>
 </html>
