@@ -198,9 +198,9 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;ma
       <div>
         <div class="guide-eyebrow">USER MANUAL</div>
         <h2>Step-by-Step Guide</h2>
-        <p>Follow all 19 steps to complete your device setup.</p>
+        <p>Follow all 18 steps to complete your device setup.</p>
       </div>
-      <span class="guide-count">19 STEPS</span>
+      <span class="guide-count">18 STEPS</span>
     </div>
     <div class="guide-progress"><div class="guide-progress-bar"></div></div>
     <div class="guide-grid" id="guideGrid"></div>
@@ -267,7 +267,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;ma
 document.getElementById('year').textContent = new Date().getFullYear();
 
 /* ---------- TUTORIAL ---------- */
-const guideSteps = Array.from({ length: 19 }, (_, i) => ({
+const guideSteps = Array.from({ length: 18 }, (_, i) => ({
   number: i + 1,
   image: 'img/guide/' + (i + 1) + '.png',
   title: 'Step ' + String(i + 1).padStart(2, '0'),
@@ -285,10 +285,10 @@ let currentGuideIndex = 0;
 function updateGuidePreview(){
   const s = guideSteps[currentGuideIndex];
   document.getElementById('guidePreview').src = s.image;
-  document.getElementById('lbNum').textContent = 'STEP ' + String(currentGuideIndex+1).padStart(2,'0') + ' / 19';
+  document.getElementById('lbNum').textContent = 'STEP ' + String(currentGuideIndex+1).padStart(2,'0') + ' / 18';
   document.getElementById('lbTitle').textContent = s.title;
   document.getElementById('lbSteps').innerHTML = s.body.length ? s.body.map(x=>'<li>'+x+'</li>').join('') : '<li>Follow the instructions shown in the image above.</li>';
-  document.getElementById('guidePreviewCount').textContent = 'STEP ' + String(currentGuideIndex+1).padStart(2,'0') + ' / 19';
+  document.getElementById('guidePreviewCount').textContent = 'STEP ' + String(currentGuideIndex+1).padStart(2,'0') + ' / 18';
 }
 function openGuideImage(i){ currentGuideIndex=i; updateGuidePreview(); document.getElementById('guideLightbox').classList.add('show'); }
 function closeGuideImage(){ document.getElementById('guideLightbox').classList.remove('show'); }
